@@ -3,118 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#7026a8">
-<title>Jelly Bean Bonanza - Shop Smart SA</title>
+<title>Bean Bonanza - Spin & Win</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;padding:16px;text-align:center;color:#39204f;background:radial-gradient(circle at 10% 10%,#fff3a8 0 9%,transparent 10%),linear-gradient(145deg,#ffedf7,#e9d5ff 55%,#d8f8ff)}
-.card{max-width:490px;margin:auto;padding:18px;background:#fff;border-radius:26px;box-shadow:0 10px 30px #32134b30}
-.sponsor{background:#fff3cd;border:2px dashed #f59e0b;border-radius:15px;padding:13px;font-weight:bold;margin-bottom:16px}
-.sponsor a{color:#9a5100;text-decoration:none}
-h1{margin:9px 0 5px;font-size:clamp(36px,10vw,46px);line-height:1;color:#7026a8}
-.sub{margin:0 0 12px;color:#65516e;font-weight:bold}
-.wheel-wrap{position:relative;width:min(340px,84vw);aspect-ratio:1;margin:12px auto}
-canvas{width:100%;height:100%;border-radius:50%;border:8px solid #fff;box-shadow:0 8px 20px #0003}
-.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:38px;color:#4e1877;z-index:2;text-shadow:0 2px #fff}
-button{width:100%;padding:16px;border:0;border-radius:999px;font-size:19px;font-weight:900;cursor:pointer;margin-top:12px}
-#spinBtn{background:linear-gradient(90deg,#ff4f9a,#ff9d32);color:#fff;box-shadow:0 5px #8e2864}
-#spinBtn:disabled{background:#aaa;box-shadow:none}
-#shareBtn{background:#25b967;color:#fff;display:none}
-#result{font-size:21px;font-weight:900;min-height:54px;margin-top:17px;color:#7026a8}
-.code{background:#f3f0f7;border:1px dashed #9b6bb6;border-radius:12px;padding:13px;font-size:19px;font-weight:bold;letter-spacing:1px;display:none;overflow-wrap:anywhere}
-.prize-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 4px;text-align:left}
-.prize{border-radius:13px;padding:10px 9px;color:white;font-weight:bold;font-size:14px;text-align:center}
-.rules{font-size:12px;color:#6d5c75;text-align:left;margin-top:20px;line-height:1.5}
-.note{font-size:11px;color:#786b80;margin-top:12px}
+body{margin:0;background:linear-gradient(#ff4fa3,#ffb347);color:#222;text-align:center;padding:16px}
+.card{max-width:480px;margin:auto;background:#fff;border-radius:24px;padding:20px;box-shadow:0 10px 30px #0004}
+.sponsor{background:#fff3cd;border:2px dashed #f59e0b;border-radius:14px;padding:12px;font-weight:bold;margin-bottom:16px}
+.sponsor a{color:#b45309;text-decoration:none}
+h1{margin:8px 0 4px;font-size:42px;color:#e11d78;line-height:1}
+.sub{margin:0 0 16px;color:#555}
+.wheel-wrap{position:relative;width:min(320px,82vw);aspect-ratio:1;margin:10px auto}
+canvas{width:100%;height:100%;border-radius:50%;border:10px solid #fff;box-shadow:0 8px 20px #0004}
+.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:36px;z-index:2}
+button{width:100%;padding:16px;border:0;border-radius:999px;font-size:20px;font-weight:bold;cursor:pointer;margin-top:12px}
+#spinBtn{background:#e11d78;color:#fff}#spinBtn:disabled{background:#999}
+#shareBtn{background:#25D366;color:#fff;display:none}
+#result{font-size:22px;font-weight:bold;min-height:56px;margin-top:16px}
+.code{background:#f3f4f6;border-radius:12px;padding:12px;font-size:20px;letter-spacing:2px;display:none}
+.rules{font-size:13px;color:#666;text-align:left;margin-top:20px;line-height:1.5}
 </style>
 </head>
-<body>
-<div class="card">
-  <div class="sponsor">PROUDLY SPONSORED BY<br><strong style="font-size:22px;color:#7026a8">SHOP SMART SA</strong><br>
-    <a href="https://whatsapp.com/channel/0029VbEYCxFDOQITjaXeXB33" target="_blank" rel="noopener">Follow sponsor on WhatsApp</a>
-  </div>
-  <h1>🍬 Jelly Bean Bonanza</h1>
-  <p class="sub">Spin the wheel for a sweet surprise!</p>
-  <div class="wheel-wrap"><div class="pointer">▼</div><canvas id="wheel" width="700" height="700" aria-label="Bean Bonanza prize wheel"></canvas></div>
-  <button id="spinBtn" onclick="spin()">SPIN NOW - FREE!</button>
-  <div id="result" aria-live="polite">Good luck! 🍀</div>
-  <div class="code" id="codeBox"></div>
-  <button id="shareBtn" onclick="shareWhatsApp()">Share on WhatsApp to request another spin</button>
-
-  <h2 style="color:#7026a8;margin:22px 0 8px">Possible prizes</h2>
-  <div class="prize-list">
-    <div class="prize" style="background:#e84393">🎧 Budget wireless earbuds</div>
-    <div class="prize" style="background:#ff9f1c">🍟 Air fryer</div>
-    <div class="prize" style="background:#2ec4b6">🛴 Toddler scooter</div>
-    <div class="prize" style="background:#805ad5">🛍️ R300 shopping voucher</div>
-  </div>
-
-  <div class="rules">
-    <b>How to claim:</b> If you win, save your claim code and contact Shop Smart SA to confirm your prize. Prize collection, eligibility, expiry date and availability must be confirmed by the sponsor before the promotion starts.<br><br>
-    <b>Promotion:</b> Jelly Bean Bonanza is sponsored by Shop Smart SA. No purchase is required to play. Full promotion terms, entry limits and winner verification should be published before launch.
-  </div>
+<body><div class="card">
+<div class="sponsor">Sponsored by: SHOP SMART SA<br>
+<a href="https://wa.me/27XXXXXXXXX" target="_blank" rel="noopener">Chat to Shop Smart SA on WhatsApp</a></div>
+<h1>Bean Bonanza</h1><p class="sub">Spin the wheel and win sweet prizes!</p>
+<div class="wheel-wrap"><div class="pointer">▼</div><canvas id="wheel" width="640" height="640"></canvas></div>
+<button id="spinBtn" onclick="spin()">SPIN NOW - FREE</button>
+<div id="result" aria-live="polite"></div><div class="code" id="codeBox"></div>
+<button id="shareBtn" onclick="shareWhatsApp()">Share on WhatsApp to Spin Again</button>
+<div class="rules"><b>How to claim:</b> Screenshot your winning code and show it in store within 7 days. One free spin per person per day. Share on WhatsApp for one extra spin.<br><br>
+<b>About Bean Bonanza:</b> A fun spin and win game for sweet lovers in South Africa. Prizes are vouchers and in-store treats from our sponsor shops, subject to availability. No cash prizes. No payment needed to play.<br><br>
+Contact: your-email@example.com | Privacy: We do not sell your personal information.</div>
 </div>
 <script>
-const prizes=["Budget wireless earbuds","Try Again","Air fryer","Try Again","Toddler scooter","Try Again","R300 shopping voucher","Try Again"];
-const colors=["#e84393","#ffbf69","#ff9f1c","#ffe066","#2ec4b6","#8bd3dd","#805ad5","#b8a1e3"];
-const canvas=document.getElementById("wheel"),ctx=canvas.getContext("2d");
-let angle=0,spinning=false,shareUsed=false;
+const prizes=["10 Jelly Beans","Try Again","20 Jelly Beans","Free Spin","Sweet Treat","Try Again","R20 Voucher","Jackpot Prize"];
+const colors=["#ff4fa3","#ffd166","#06d6a0","#4cc9f0","#f72585","#ffb703","#8338ec","#fb5607"];
+const canvas=document.getElementById('wheel'),ctx=canvas.getContext('2d');
+let angle=0,spinning=false,extraSpin=false;
 function drawWheel(){
- const cx=350,cy=350,r=337,slice=2*Math.PI/prizes.length;
- ctx.clearRect(0,0,700,700);
+ const slice=2*Math.PI/prizes.length;ctx.clearRect(0,0,640,640);
  for(let i=0;i<prizes.length;i++){
-  const a=angle+i*slice-Math.PI/2;
-  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a,a+slice);ctx.closePath();
-  ctx.fillStyle=colors[i];ctx.fill();ctx.lineWidth=6;ctx.strokeStyle="#fff";ctx.stroke();
-  ctx.save();ctx.translate(cx,cy);ctx.rotate(a+slice/2);
-  ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle="#fff";
-  ctx.font="bold 24px Arial";ctx.shadowColor="#45204f";ctx.shadowBlur=3;
-  let label=prizes[i];ctx.fillText(label,r-23,0,235);ctx.restore();
+  ctx.beginPath();ctx.moveTo(320,320);ctx.arc(320,320,310,angle+i*slice,angle+(i+1)*slice);ctx.fillStyle=colors[i];ctx.fill();
+  ctx.save();ctx.translate(320,320);ctx.rotate(angle+i*slice+slice/2);ctx.fillStyle="#fff";ctx.font="bold 26px Arial";ctx.textAlign="right";ctx.fillText(prizes[i],285,9,245);ctx.restore();
  }
- ctx.beginPath();ctx.arc(cx,cy,65,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();ctx.lineWidth=8;ctx.strokeStyle="#7026a8";ctx.stroke();
- ctx.fillStyle="#7026a8";ctx.font="bold 25px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("🍬",cx,cy);
+ ctx.beginPath();ctx.arc(320,320,62,0,2*Math.PI);ctx.fillStyle="#fff";ctx.fill();
+ ctx.fillStyle="#e11d78";ctx.font="bold 28px Arial";ctx.textAlign="center";ctx.fillText("SPIN",320,330);
 }
 drawWheel();
 function spin(){
- if(spinning)return;
- spinning=true;document.getElementById("spinBtn").disabled=true;
- document.getElementById("result").textContent="Spinning…";
- document.getElementById("codeBox").style.display="none";
- document.getElementById("shareBtn").style.display="none";
- const slice=2*Math.PI/prizes.length,index=Math.floor(Math.random()*prizes.length);
- const desired=(-((index+.5)*slice)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
- const current=((angle%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
- const extra=(desired-current+2*Math.PI)%(2*Math.PI);
- const start=angle,total=Math.PI*2*6+extra,startTime=performance.now(),duration=4400;
- function animate(now){
-  const p=Math.min(1,(now-startTime)/duration),ease=1-Math.pow(1-p,4);
-  angle=start+total*ease;drawWheel();
-  if(p<1)requestAnimationFrame(animate);else finish(index);
- }
+ if(spinning)return;spinning=true;document.getElementById('spinBtn').disabled=true;
+ document.getElementById('result').textContent="Spinning…";document.getElementById('codeBox').style.display="none";
+ const slice=2*Math.PI/prizes.length,winIndex=Math.floor(Math.random()*prizes.length);
+ const target=-Math.PI/2-(winIndex*slice+slice/2),start=angle;
+ const total=Math.PI*12+(((target-start)%(Math.PI*2)+Math.PI*2)%(Math.PI*2));
+ const startTime=performance.now(),duration=4500;
+ function animate(now){const p=Math.min((now-startTime)/duration,1),ease=1-Math.pow(1-p,3);angle=start+total*ease;drawWheel();if(p<1)requestAnimationFrame(animate);else finish(winIndex)}
  requestAnimationFrame(animate);
 }
-function finish(index){
- spinning=false;
- const prize=prizes[index],result=document.getElementById("result"),codeBox=document.getElementById("codeBox");
- if(prize==="Try Again"){
-  result.textContent="Not this time! Better luck on your next eligible entry.";
- }else{
-  const code="BEAN-"+Math.random().toString(36).slice(2,7).toUpperCase();
-  result.textContent="🎉 Congratulations! You landed on "+prize+"!";
-  codeBox.textContent="Your demo claim code: "+code;
-  codeBox.style.display="block";
-  result.textContent+=" Save your code and contact Shop Smart SA.";
- }
- document.getElementById("shareBtn").style.display="block";
+function finish(i){
+ spinning=false;const prize=prizes[i],result=document.getElementById('result'),codeBox=document.getElementById('codeBox');
+ if(prize==="Try Again"){result.textContent="Try Again! Share to spin again."}
+ else if(prize==="Free Spin"){result.textContent="You won a Free Spin!";document.getElementById('spinBtn').disabled=false;return}
+ else{const code="BEAN-"+Math.random().toString(36).substring(2,7).toUpperCase();result.textContent="You won: "+prize+"!";codeBox.textContent="Claim Code: "+code;codeBox.style.display="block"}
+ document.getElementById('shareBtn').style.display="block";
 }
 function shareWhatsApp(){
- const message=encodeURIComponent("I played Jelly Bean Bonanza, sponsored by Shop Smart SA! Try it here: "+location.href);
- window.open("https://wa.me/?text="+message,"_blank","noopener");
- if(!shareUsed){
-  shareUsed=true;
-  document.getElementById("result").textContent="Thanks for sharing! A further spin is not automatically verified in this demo.";
- }
+ const text=encodeURIComponent("I just played Bean Bonanza Spin & Win! Try your free spin here: "+location.href);
+ window.open("https://wa.me/?text="+text,"_blank","noopener");
+ if(!extraSpin){extraSpin=true;setTimeout(()=>{document.getElementById('spinBtn').disabled=false;document.getElementById('shareBtn').style.display="none";document.getElementById('result').textContent="Extra spin unlocked!"},1500)}
 }
-</script>
-</body>
-</html>
+</script></body></html>
